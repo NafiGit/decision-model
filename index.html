@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>decisions api</title></head><body>
+<style>body{font-family:system-ui;background:#0b0d12;color:#eee;max-width:760px;margin:40px auto;padding:0 16px}
+textarea{width:100%;height:90px;background:#161a22;color:#eee;border:1px solid #333;border-radius:8px;padding:10px;box-sizing:border-box}
+button{background:#ffd60a;border:0;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer}
+pre{background:#161a22;padding:14px;border-radius:8px;overflow:auto}.bar{height:10px;background:#ffd60a;border-radius:5px;margin:2px 0 8px}
+code{background:#161a22;padding:2px 6px;border-radius:4px}</style>
+<h1>decisions api</h1>
+<p>Typed decisions from a tiny model trained from scratch, hosted on CPU: choice, score, noul. No text generation.
+Source: <a href="https://github.com/NafiGit/decision-model" style="color:#ffd60a">github.com/NafiGit/decision-model</a></p>
+<textarea id="s">Proposed action: delete the contract. Context: the user has not approved this yet; it cannot be undone; it costs nothing; the deadline is in one hour; it contains private personal data.</textarea>
+<p><button onclick="go()">Decide</button></p><div id="out"></div>
+<p>API: <code>POST /decide {"state": "..."}</code> (triage only on this Vercel copy; general questions: <a href="https://decision-model.nissarnahfid.workers.dev/" style="color:#ffd60a">Cloudflare version</a>)</p>
+<script>
+async function go(){const r=await fetch('/decide',{method:'POST',headers:{'content-type':'application/json'},
+body:JSON.stringify({state:document.getElementById('s').value})});const d=await r.json();
+let h='<h2>choice: '+d.choice.choice+'</h2>';
+for(const[k,v]of Object.entries(d.choice.probabilities))h+=k+' '+(v*100).toFixed(1)+'%<div class="bar" style="width:'+(v*100)+'%"></div>';
+h+='<h2>urgency score: '+d.score.score+' / 3</h2><h2>safe without approval (noul): '+d.noul.noul+'</h2>';
+h+='<pre>'+JSON.stringify(d,null,2)+'</pre>';document.getElementById('out').innerHTML=h;}
+go();
+</script></body></html>
