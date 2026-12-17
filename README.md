@@ -34,9 +34,10 @@ requests/day and 10 ms CPU per request, so this fits with huge headroom.
 No GPU needed for serving, the GPU was only for training bigger.
 Redeploy: `python3 worker/deploy_cf.py` (uses stored Cloudflare token).
 A Vercel serverless copy also exists at https://decision-model-pi.vercel.app/
-(`api/decide.py`, pure stdlib Python) — triage only, no general questions;
-it returns 400 for `questions` rather than guessing. General questions
-are Cloudflare-only for now.
+(`api/decide.py`, pure stdlib Python) with the same API: triage without
+`questions`, general choice/score/noul questions with them, same quantised
+weights as the Cloudflare worker, so answers match. An unknown question
+`type` returns HTTP 400 on both copies.
 
 ## General-purpose questions (new)
 
@@ -66,7 +67,11 @@ How it works: multi-task heads (sentiment, topic, intent, spam, urgency,
 quality, safety, toxicity) trained on synthetic data (`general_data.py`,
 `general_model.py`) over the same hashed encoder, plus concept-lexicon
 option matching for arbitrary user options. Each answer carries a `method`
-field saying which path produced it.
+field saying which path produced it. One known weak head: `quality` was
+trained on product-quality phrases ("excellent quality", "falls apart"), so
+on non-product text (for example a furious complaint, where it scores about
+1.98/3) its score is unreliable; quality answers carry a `note` saying so,
+and it should be treated as a weak signal only outside product text.
 
 ### Benchmark vs Jev, general tasks (60 hand-written examples)
 
