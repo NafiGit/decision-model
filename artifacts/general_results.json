@@ -1,0 +1,80 @@
+{
+  "sentiment": {
+    "labels": [
+      "positive",
+      "negative",
+      "neutral"
+    ],
+    "test_acc": 1.0,
+    "n_test": 800
+  },
+  "topic": {
+    "labels": [
+      "technology",
+      "sports",
+      "finance",
+      "health",
+      "politics",
+      "entertainment",
+      "food",
+      "travel"
+    ],
+    "test_acc": 0.9988,
+    "n_test": 800
+  },
+  "intent": {
+    "labels": [
+      "question",
+      "request",
+      "complaint",
+      "praise",
+      "purchase",
+      "greeting"
+    ],
+    "test_acc": 1.0,
+    "n_test": 800
+  },
+  "spam": {
+    "labels": [
+      "0",
+      "1"
+    ],
+    "test_acc": 1.0,
+    "n_test": 800
+  },
+  "urgency": {
+    "labels": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "test_acc": 1.0,
+    "n_test": 800
+  },
+  "quality": {
+    "labels": [
+      "0",
+      "1",
+      "2"
+    ],
+    "test_acc": 1.0,
+    "n_test": 800
+  },
+  "safe": {
+    "labels": [
+      "0",
+      "1"
+    ],
+    "test_acc": 1.0,
+    "n_test": 800
+  },
+  "toxic": {
+    "labels": [
+      "0",
+      "1"
+    ],
+    "test_acc": 1.0,
+    "n_test": 800
+  }
+}
