@@ -228,7 +228,7 @@ export function decideGeneral(state, questions) {
   return { model: "decisions-tiny-general-1", answers };
 }
 
-const PAGE = `<!doctype html><title>decisions api</title>
+const PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>decisions api</title></head><body>
 <style>body{font-family:system-ui;background:#0b0d12;color:#eee;max-width:800px;margin:40px auto;padding:0 16px;line-height:1.5}
 textarea{width:100%;height:80px;background:#161a22;color:#eee;border:1px solid #333;border-radius:8px;padding:10px;box-sizing:border-box}
 button{background:#ffd60a;border:0;padding:10px 18px;border-radius:8px;font-weight:700;cursor:pointer;margin:4px 4px 4px 0}
@@ -276,24 +276,32 @@ render(await post(kind==='triage'?{state:s}:{state:s,questions:EXAMPLES.general.
 async function preset(name){const e=EXAMPLES[name];document.getElementById('s').value=e.state;
 render(await post({state:e.state,questions:e.questions}));}
 go('general');
-</script>`;
+</script></body></html>`;
+
+const CORS = { "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET, POST, OPTIONS",
+  "access-control-allow-headers": "content-type" };
+const json = (obj, status = 200) =>
+  Response.json(obj, { status, headers: CORS });
 
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    if (request.method === "OPTIONS")
+      return new Response(null, { status: 204, headers: CORS });
     if (request.method === "GET" && url.pathname === "/")
-      return new Response(PAGE, { headers: { "content-type": "text/html; charset=utf-8" } });
+      return new Response(PAGE, { headers: { "content-type": "text/html; charset=utf-8", ...CORS } });
     if (request.method === "GET" && url.pathname === "/health")
-      return Response.json({ ok: true, runtime: "cloudflare-workers", model: "decisions-tiny-general-1" });
+      return json({ ok: true, runtime: "cloudflare-workers", model: "decisions-tiny-general-1" });
     if (request.method === "POST" && url.pathname === "/decide") {
       let data;
-      try { data = await request.json(); } catch { return Response.json({ error: "bad json" }, { status: 400 }); }
+      try { data = await request.json(); } catch { return json({ error: "bad json" }, 400); }
       if (data.state === undefined || data.state === "")
-        return Response.json({ error: "empty state" }, { status: 400 });
+        return json({ error: "empty state" }, 400);
       if (data.questions && typeof data.questions === "object")
-        return Response.json(decideGeneral(data.state, data.questions));
-      return Response.json(decideTriage(stateText(data.state)));
+        return json(decideGeneral(data.state, data.questions));
+      return json(decideTriage(stateText(data.state)));
     }
-    return Response.json({ error: "not found" }, { status: 404 });
+    return json({ error: "not found" }, 404);
   },
 };
