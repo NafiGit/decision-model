@@ -1,0 +1,19 @@
+{
+  "train_n": 6000,
+  "epochs": 60,
+  "train_seconds": 178.01,
+  "model": {
+    "n": 1500,
+    "choice_acc": 0.9413,
+    "score_exact_acc": 1.0,
+    "score_mae": 0.0784,
+    "noul_acc": 0.9533
+  },
+  "majority_baseline": {
+    "n": 1500,
+    "choice_acc": 0.5213,
+    "score_exact_acc": 0.2813,
+    "score_mae": 0.9247,
+    "noul_acc": 0.85
+  }
+}
