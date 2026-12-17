@@ -1,0 +1,5 @@
+{"device":"Modal Tesla T4","train_n":20000,"epochs":120,"train_seconds":162.76,
+ "model":{"n":3000,"choice_acc":0.949,"score_exact_acc":1.0,"score_mae":0.0742,"noul_acc":0.9787},
+ "majority_baseline":{"n":3000,"choice_acc":0.513,"score_exact_acc":0.2897,"score_mae":0.92,"noul_acc":0.8537},
+ "github_actions_run":"https://github.com/NafiGit/modal-gpu-experiments/actions/runs/49939352624",
+ "modal_app":"https://modal.com/apps/nahfid2003/main/ap-sRfh3JhLyWs0lSxFl40vQc"}
