@@ -148,6 +148,21 @@ function answerQuestion(text, q) {
     if (criteria && !Array.isArray(criteria)) { options = Object.keys(criteria); descs = options.map(o => String(criteria[o])); }
     else if (Array.isArray(criteria)) { options = criteria.map(String); descs = options.slice(); }
     else return { error: "choice needs criteria map or list" };
+    if (options.length === 3 && ["entailment","neutral","contradiction"].every(o => options.includes(o))) {
+      const low = text.toLowerCase();
+      const prem = low.split("hypothesis:")[0], hyp = low.split("hypothesis:").pop();
+      const neg = t => [" not ","n't"," never "," no "," nobody"," nothing"," cannot"].some(w => t.includes(w));
+      const pt = new Set(tokens(prem)), ht = tokens(hyp);
+      const overlap = ht.filter(t => pt.has(t)).length / Math.max(1, ht.length);
+      const scores = { entailment: overlap, neutral: 0.45, contradiction: 0.1 };
+      if (neg(hyp) && !neg(prem)) { scores.contradiction += 0.65; scores.entailment -= 0.3; }
+      if (overlap < 0.25) scores.neutral += 0.3;
+      const probs = softmax(options.map(o => scores[o]), 0.25);
+      const best = probs.indexOf(Math.max(...probs));
+      return { type: "choice", choice: options[best],
+               probabilities: Object.fromEntries(options.map((o, i) => [o, r4(probs[i])])),
+               confidence: r4(probs[best]), method: "nli overlap+negation heuristic" };
+    }
     const mapped = options.map(o => SYNONYMS[o.trim().toLowerCase()]);
     const tasks = [...new Set(mapped.filter(Boolean).map(m => m[0]))];
     let probs, method;
@@ -189,10 +204,13 @@ function answerQuestion(text, q) {
       probs = softmax(levels.map(l => cosine(sv, expanded(l))), 0.07);
       method = "concept-lexicon level matching";
     }
-    return { type: "score", score: Math.round(probs.reduce((a, p, i) => a + p * i, 0) * 1000) / 1000,
+    const ans = { type: "score", score: Math.round(probs.reduce((a, p, i) => a + p * i, 0) * 1000) / 1000,
              probabilities: Object.fromEntries(probs.map((p, i) => [String(i), r4(p)])),
              legend: Object.fromEntries(levels.map((l, i) => [String(i), l])),
              confidence: r4(Math.max(...probs)), method };
+    if (task === "quality")
+      ans.note = "quality head was trained on product-quality phrases; on non-product text (for example a complaint) its score is unreliable, treat it as a weak signal only";
+    return ans;
   }
   if (q.type === "noul") {
     const low = instr.toLowerCase();
@@ -239,7 +257,7 @@ code{background:#161a22;padding:2px 6px;border-radius:4px}a{color:#ffd60a}</styl
 choice / score / noul questions, get probabilities back. Tiny model trained from scratch,
 hosted on Cloudflare Workers CPU. Honest limit: it is not Jev, it knows common tasks
 (sentiment, topic, intent, spam, urgency, quality, safety) and matches arbitrary options
-by concept lexicon. Source: <a href="https://github.com/NafiGit/decision-model">github.com/NafiGit/decision-model</a></p>
+by concept lexicon. Note: the quality head was trained on product-quality phrases, so its score on non-product text (for example a complaint) is unreliable. Source: <a href="https://github.com/NafiGit/decision-model">github.com/NafiGit/decision-model</a></p>
 <textarea id="s">I am furious, the app crashed again and nobody responded, I want a refund today</textarea>
 <p>
 <button onclick="go('general')">Decide (general questions)</button>
@@ -298,8 +316,14 @@ export default {
       try { data = await request.json(); } catch { return json({ error: "bad json" }, 400); }
       if (data.state === undefined || data.state === "")
         return json({ error: "empty state" }, 400);
-      if (data.questions && typeof data.questions === "object")
+      if (data.questions && typeof data.questions === "object") {
+        for (const [qid, q] of Object.entries(data.questions)) {
+          if (!q || !["choice", "score", "noul"].includes(q.type))
+            return json({ error: "unknown question type " + (q && q.type) +
+                          " (expected choice, score or noul)", question: qid }, 400);
+        }
         return json(decideGeneral(data.state, data.questions));
+      }
       return json(decideTriage(stateText(data.state)));
     }
     return json({ error: "not found" }, 404);
