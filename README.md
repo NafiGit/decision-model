@@ -10,6 +10,86 @@ probabilities, with no text generation.
 
 ![demo](docs/images/demo.png)
 
+## Live on CPU (Cloudflare Workers)
+
+Hosted on Cloudflare Workers free tier: inference ported to JS
+(`worker/src.js`, MD5 hashed encoder matching Python exactly, weights
+int16-quantised and embedded, ~51 KB worker). Parity-tested against the
+numpy model: 0 choice disagreements on 1,001 examples, max confidence
+diff 0.0001.
+
+- Demo: https://decision-model.nissarnahfid.workers.dev/
+- API: `POST https://decision-model.nissarnahfid.workers.dev/decide`
+
+```bash
+curl -s -X POST https://decision-model.nissarnahfid.workers.dev/decide \
+  -H 'content-type: application/json' -d '{
+  "state": "Proposed action: delete the contract. Context: the user has not approved this yet; it cannot be undone; it costs nothing; the deadline is in one hour; it contains private personal data."
+}'
+# -> choice block (88.6%), urgency score 2.89/3, noul 0.0021
+```
+
+Inference is ~0.5 ms of CPU per call; Workers free tier allows 100k
+requests/day and 10 ms CPU per request, so this fits with huge headroom.
+No GPU needed for serving, the GPU was only for training bigger.
+Redeploy: `python3 worker/deploy_cf.py` (uses stored Cloudflare token).
+A Vercel serverless copy also exists at https://decision-model-pi.vercel.app/
+(`api/decide.py`, pure stdlib Python).
+
+## General-purpose questions (new)
+
+The API now accepts Jev/SystemOne-shaped questions: a state (text or JSON
+object) plus a map of your own typed questions, answered independently with
+probabilities. `choice` takes user-supplied options, `score` takes your
+ordered levels, `noul` is a yes/no probability.
+
+```bash
+curl -s -X POST https://decision-model.nissarnahfid.workers.dev/decide \
+  -H 'content-type: application/json' -d '{
+  "state": "The chef served a delicious spicy curry",
+  "questions": {
+    "topic": {"type":"choice","instructions":"What topic?",
+      "criteria":{"food":"cooking and restaurants","sports":"games","technology":"software"}},
+    "spam": {"type":"noul","instructions":"Is this spam?"},
+    "urgency": {"type":"score","instructions":"How urgent?",
+      "criteria":["can wait","this week","today","right now"]}
+  }}'
+# topic food 98.3%, spam noul 0.58, urgency score 1.48
+```
+
+Without `questions`, the original approve/review/block triage response is
+unchanged (backward compatible).
+
+How it works: multi-task heads (sentiment, topic, intent, spam, urgency,
+quality, safety, toxicity) trained on synthetic data (`general_data.py`,
+`general_model.py`) over the same hashed encoder, plus concept-lexicon
+option matching for arbitrary user options. Each answer carries a `method`
+field saying which path produced it.
+
+### Benchmark vs Jev, general tasks (60 hand-written examples)
+
+![general benchmark](docs/images/general-benchmark.png)
+
+| task | n | ours | Jev (jev-1.14.0) |
+|---|---:|---:|---:|
+| sentiment | 12 | 66.7% | 100% |
+| topic | 16 | 87.5% | 100% |
+| intent | 12 | 100% | 100% |
+| spam (noul) | 10 | 100% | 100% |
+| urgency (score) | 10 | 100% | 100% |
+| **overall** | **60** | **90.0%** | **100%** |
+
+Honest reading: this is an easy hand-written set and Jev is perfect on it.
+Our tiny model is respectable on tasks it was trained for and weak where
+wording drifts from its synthetic vocabulary (sentiment especially). It is
+not Jev parity and does not generalise like a 0.8B+ decision model. The
+point is the shape and the cost: typed answers on a free Cloudflare Worker.
+
+GitHub examples checked before building (kev, AnyJev, laya, jeff,
+strands-decider, typed-decisions, classifier.dev and more) are catalogued
+in `docs/github-examples.md`. API shape and one-softmax-over-options follow
+that ecosystem; no code copied.
+
 ## How it works
 
 State encoder → three decision heads, implemented from scratch in numpy
