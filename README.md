@@ -34,7 +34,9 @@ requests/day and 10 ms CPU per request, so this fits with huge headroom.
 No GPU needed for serving, the GPU was only for training bigger.
 Redeploy: `python3 worker/deploy_cf.py` (uses stored Cloudflare token).
 A Vercel serverless copy also exists at https://decision-model-pi.vercel.app/
-(`api/decide.py`, pure stdlib Python).
+(`api/decide.py`, pure stdlib Python) — triage only, no general questions;
+it returns 400 for `questions` rather than guessing. General questions
+are Cloudflare-only for now.
 
 ## General-purpose questions (new)
 
