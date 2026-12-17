@@ -1,0 +1,1968 @@
+{
+  "summary": {
+    "sentiment": {
+      "n": 12,
+      "ours_acc": 0.6667,
+      "jev_acc": 1.0
+    },
+    "topic": {
+      "n": 16,
+      "ours_acc": 0.875,
+      "jev_acc": 1.0
+    },
+    "intent": {
+      "n": 12,
+      "ours_acc": 1.0,
+      "jev_acc": 1.0
+    },
+    "spam": {
+      "n": 10,
+      "ours_acc": 1.0,
+      "jev_acc": 1.0
+    },
+    "urgency": {
+      "n": 10,
+      "ours_acc": 1.0,
+      "jev_acc": 1.0
+    },
+    "overall": {
+      "n": 60,
+      "ours_acc": 0.9,
+      "jev_acc": 1.0
+    }
+  },
+  "rows": [
+    {
+      "task": "sentiment",
+      "state": "The hotel staff were wonderful and breakfast was superb, we loved every minute",
+      "truth": "positive",
+      "ours": {
+        "type": "choice",
+        "choice": "positive",
+        "probabilities": {
+          "positive": 0.8371,
+          "negative": 0.0549,
+          "neutral": 0.1081
+        },
+        "confidence": 0.8371,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "positive",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 1.0,
+          "negative": 0.0,
+          "neutral": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "sentiment",
+      "state": "My flight was delayed six hours and the airline lost my bag, absolutely terrible",
+      "truth": "negative",
+      "ours": {
+        "type": "choice",
+        "choice": "positive",
+        "probabilities": {
+          "positive": 0.4556,
+          "negative": 0.3613,
+          "neutral": 0.1831
+        },
+        "confidence": 0.4556,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "negative",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 0.0,
+          "negative": 1.0,
+          "neutral": 0.0
+        }
+      },
+      "ours_correct": 0,
+      "jev_correct": 1
+    },
+    {
+      "task": "sentiment",
+      "state": "The report contains twelve pages and three tables",
+      "truth": "neutral",
+      "ours": {
+        "type": "choice",
+        "choice": "neutral",
+        "probabilities": {
+          "positive": 0.1731,
+          "negative": 0.1256,
+          "neutral": 0.7013
+        },
+        "confidence": 0.7013,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "neutral",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 0.0,
+          "negative": 0.0,
+          "neutral": 1.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "sentiment",
+      "state": "Brilliant work, the new design is beautiful and so easy to use",
+      "truth": "positive",
+      "ours": {
+        "type": "choice",
+        "choice": "positive",
+        "probabilities": {
+          "positive": 0.9328,
+          "negative": 0.0376,
+          "neutral": 0.0296
+        },
+        "confidence": 0.9328,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "positive",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 1.0,
+          "negative": 0.0,
+          "neutral": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "sentiment",
+      "state": "The food arrived cold and the waiter was rude, worst dinner in ages",
+      "truth": "negative",
+      "ours": {
+        "type": "choice",
+        "choice": "negative",
+        "probabilities": {
+          "positive": 0.1463,
+          "negative": 0.7459,
+          "neutral": 0.1078
+        },
+        "confidence": 0.7459,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "negative",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 0.0,
+          "negative": 1.0,
+          "neutral": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "sentiment",
+      "state": "The meeting is scheduled for Tuesday at ten in room four",
+      "truth": "neutral",
+      "ours": {
+        "type": "choice",
+        "choice": "neutral",
+        "probabilities": {
+          "positive": 0.304,
+          "negative": 0.1554,
+          "neutral": 0.5406
+        },
+        "confidence": 0.5406,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "neutral",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 0.0,
+          "negative": 0.0,
+          "neutral": 1.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "sentiment",
+      "state": "I am thrilled with the results, this exceeded all my expectations",
+      "truth": "positive",
+      "ours": {
+        "type": "choice",
+        "choice": "positive",
+        "probabilities": {
+          "positive": 0.7134,
+          "negative": 0.1483,
+          "neutral": 0.1382
+        },
+        "confidence": 0.7134,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "positive",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 1.0,
+          "negative": 0.0,
+          "neutral": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "sentiment",
+      "state": "The app keeps crashing and support never replies, I regret buying it",
+      "truth": "negative",
+      "ours": {
+        "type": "choice",
+        "choice": "neutral",
+        "probabilities": {
+          "positive": 0.1524,
+          "negative": 0.4175,
+          "neutral": 0.4301
+        },
+        "confidence": 0.4301,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "negative",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 0.0,
+          "negative": 1.0,
+          "neutral": 0.0
+        }
+      },
+      "ours_correct": 0,
+      "jev_correct": 1
+    },
+    {
+      "task": "sentiment",
+      "state": "She bought a blue notebook and two pens from the shop",
+      "truth": "neutral",
+      "ours": {
+        "type": "choice",
+        "choice": "negative",
+        "probabilities": {
+          "positive": 0.3866,
+          "negative": 0.436,
+          "neutral": 0.1775
+        },
+        "confidence": 0.436,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "neutral",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 0.0,
+          "negative": 0.0,
+          "neutral": 1.0
+        }
+      },
+      "ours_correct": 0,
+      "jev_correct": 1
+    },
+    {
+      "task": "sentiment",
+      "state": "What a fantastic concert, the singer was amazing live",
+      "truth": "positive",
+      "ours": {
+        "type": "choice",
+        "choice": "positive",
+        "probabilities": {
+          "positive": 0.8261,
+          "negative": 0.1178,
+          "neutral": 0.056
+        },
+        "confidence": 0.8261,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "positive",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 1.0,
+          "negative": 0.0,
+          "neutral": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "sentiment",
+      "state": "The battery died within a day and the screen is already cracked",
+      "truth": "negative",
+      "ours": {
+        "type": "choice",
+        "choice": "negative",
+        "probabilities": {
+          "positive": 0.3729,
+          "negative": 0.4704,
+          "neutral": 0.1567
+        },
+        "confidence": 0.4704,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "negative",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 0.0,
+          "negative": 1.0,
+          "neutral": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "sentiment",
+      "state": "The train stops at three stations before reaching the city",
+      "truth": "neutral",
+      "ours": {
+        "type": "choice",
+        "choice": "negative",
+        "probabilities": {
+          "positive": 0.3516,
+          "negative": 0.5289,
+          "neutral": 0.1195
+        },
+        "confidence": 0.5289,
+        "method": "trained sentiment head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "neutral",
+        "confidence": 1.0,
+        "probabilities": {
+          "positive": 0.0,
+          "negative": 0.0,
+          "neutral": 1.0
+        }
+      },
+      "ours_correct": 0,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "The new processor doubles the speed of the laptop and the software runs smoothly",
+      "truth": "technology",
+      "ours": {
+        "type": "choice",
+        "choice": "technology",
+        "probabilities": {
+          "technology": 0.3533,
+          "sports": 0.1192,
+          "finance": 0.0575,
+          "health": 0.1145,
+          "politics": 0.1493,
+          "entertainment": 0.1179,
+          "food": 0.049,
+          "travel": 0.0393
+        },
+        "confidence": 0.3533,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "technology",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 1.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "He scored the winning goal in the final minutes of the match",
+      "truth": "sports",
+      "ours": {
+        "type": "choice",
+        "choice": "sports",
+        "probabilities": {
+          "technology": 0.1739,
+          "sports": 0.4772,
+          "finance": 0.0717,
+          "health": 0.0659,
+          "politics": 0.0858,
+          "entertainment": 0.0524,
+          "food": 0.0329,
+          "travel": 0.0401
+        },
+        "confidence": 0.4772,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "sports",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 1.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "Investors sold shares as inflation rose and the bank raised interest rates",
+      "truth": "finance",
+      "ours": {
+        "type": "choice",
+        "choice": "finance",
+        "probabilities": {
+          "technology": 0.0896,
+          "sports": 0.0243,
+          "finance": 0.7486,
+          "health": 0.0304,
+          "politics": 0.0354,
+          "entertainment": 0.027,
+          "food": 0.0219,
+          "travel": 0.0229
+        },
+        "confidence": 0.7486,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "finance",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 1.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "The doctor prescribed medicine for her fever and advised rest",
+      "truth": "health",
+      "ours": {
+        "type": "choice",
+        "choice": "health",
+        "probabilities": {
+          "technology": 0.0792,
+          "sports": 0.038,
+          "finance": 0.0433,
+          "health": 0.6233,
+          "politics": 0.0488,
+          "entertainment": 0.0527,
+          "food": 0.0722,
+          "travel": 0.0424
+        },
+        "confidence": 0.6233,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "health",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 1.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "Voters queued at polling stations as the election campaign entered its final week",
+      "truth": "politics",
+      "ours": {
+        "type": "choice",
+        "choice": "politics",
+        "probabilities": {
+          "technology": 0.1944,
+          "sports": 0.0633,
+          "finance": 0.0642,
+          "health": 0.0721,
+          "politics": 0.3589,
+          "entertainment": 0.0561,
+          "food": 0.1283,
+          "travel": 0.0626
+        },
+        "confidence": 0.3589,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "politics",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 1.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "The actor won an award for her role in the new film",
+      "truth": "entertainment",
+      "ours": {
+        "type": "choice",
+        "choice": "entertainment",
+        "probabilities": {
+          "technology": 0.1017,
+          "sports": 0.1309,
+          "finance": 0.0478,
+          "health": 0.0559,
+          "politics": 0.0648,
+          "entertainment": 0.494,
+          "food": 0.0488,
+          "travel": 0.056
+        },
+        "confidence": 0.494,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "entertainment",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 1.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "Add garlic, tomatoes and basil to the pan and cook the sauce slowly",
+      "truth": "food",
+      "ours": {
+        "type": "choice",
+        "choice": "finance",
+        "probabilities": {
+          "technology": 0.1436,
+          "sports": 0.1072,
+          "finance": 0.2322,
+          "health": 0.1146,
+          "politics": 0.1358,
+          "entertainment": 0.1175,
+          "food": 0.0752,
+          "travel": 0.074
+        },
+        "confidence": 0.2322,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "food",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 1.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 0,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "Our flight lands in the morning and the hotel is near the beach",
+      "truth": "travel",
+      "ours": {
+        "type": "choice",
+        "choice": "travel",
+        "probabilities": {
+          "technology": 0.1493,
+          "sports": 0.0599,
+          "finance": 0.055,
+          "health": 0.0825,
+          "politics": 0.0661,
+          "entertainment": 0.0581,
+          "food": 0.044,
+          "travel": 0.4852
+        },
+        "confidence": 0.4852,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "travel",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 1.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "The database server went down after the latest update",
+      "truth": "technology",
+      "ours": {
+        "type": "choice",
+        "choice": "technology",
+        "probabilities": {
+          "technology": 0.89,
+          "sports": 0.0097,
+          "finance": 0.018,
+          "health": 0.0163,
+          "politics": 0.018,
+          "entertainment": 0.0189,
+          "food": 0.0159,
+          "travel": 0.0131
+        },
+        "confidence": 0.89,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "technology",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 1.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "The cricketer hit a century as the team chased the target",
+      "truth": "sports",
+      "ours": {
+        "type": "choice",
+        "choice": "health",
+        "probabilities": {
+          "technology": 0.0935,
+          "sports": 0.1845,
+          "finance": 0.0726,
+          "health": 0.2142,
+          "politics": 0.1811,
+          "entertainment": 0.1486,
+          "food": 0.0574,
+          "travel": 0.0481
+        },
+        "confidence": 0.2142,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "sports",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 1.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 0,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "She moved her savings into a mutual fund for better returns",
+      "truth": "finance",
+      "ours": {
+        "type": "choice",
+        "choice": "finance",
+        "probabilities": {
+          "technology": 0.0209,
+          "sports": 0.0235,
+          "finance": 0.8462,
+          "health": 0.0175,
+          "politics": 0.0211,
+          "entertainment": 0.0177,
+          "food": 0.0166,
+          "travel": 0.0366
+        },
+        "confidence": 0.8462,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "finance",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 1.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "Regular exercise and good sleep improve mental health",
+      "truth": "health",
+      "ours": {
+        "type": "choice",
+        "choice": "health",
+        "probabilities": {
+          "technology": 0.0072,
+          "sports": 0.0053,
+          "finance": 0.0049,
+          "health": 0.9674,
+          "politics": 0.0039,
+          "entertainment": 0.0052,
+          "food": 0.0033,
+          "travel": 0.0028
+        },
+        "confidence": 0.9674,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "health",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 1.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "Parliament debated the new bill late into the night",
+      "truth": "politics",
+      "ours": {
+        "type": "choice",
+        "choice": "politics",
+        "probabilities": {
+          "technology": 0.0448,
+          "sports": 0.0975,
+          "finance": 0.0486,
+          "health": 0.0518,
+          "politics": 0.3798,
+          "entertainment": 0.1242,
+          "food": 0.2154,
+          "travel": 0.0379
+        },
+        "confidence": 0.3798,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "politics",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 1.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "The band released a new album and announced a concert tour",
+      "truth": "entertainment",
+      "ours": {
+        "type": "choice",
+        "choice": "entertainment",
+        "probabilities": {
+          "technology": 0.0623,
+          "sports": 0.0415,
+          "finance": 0.0593,
+          "health": 0.0551,
+          "politics": 0.1872,
+          "entertainment": 0.3265,
+          "food": 0.2011,
+          "travel": 0.0669
+        },
+        "confidence": 0.3265,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "entertainment",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 1.0,
+          "food": 0.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "The restaurant serves spicy curry with fresh bread",
+      "truth": "food",
+      "ours": {
+        "type": "choice",
+        "choice": "food",
+        "probabilities": {
+          "technology": 0.0086,
+          "sports": 0.0079,
+          "finance": 0.0287,
+          "health": 0.0085,
+          "politics": 0.0303,
+          "entertainment": 0.0076,
+          "food": 0.9024,
+          "travel": 0.006
+        },
+        "confidence": 0.9024,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "food",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 1.0,
+          "travel": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "topic",
+      "state": "We booked train tickets and packed luggage for the mountain trip",
+      "truth": "travel",
+      "ours": {
+        "type": "choice",
+        "choice": "travel",
+        "probabilities": {
+          "technology": 0.0329,
+          "sports": 0.0215,
+          "finance": 0.0208,
+          "health": 0.0244,
+          "politics": 0.0243,
+          "entertainment": 0.0199,
+          "food": 0.0166,
+          "travel": 0.8395
+        },
+        "confidence": 0.8395,
+        "method": "trained topic head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "travel",
+        "confidence": 1.0,
+        "probabilities": {
+          "technology": 0.0,
+          "sports": 0.0,
+          "finance": 0.0,
+          "health": 0.0,
+          "politics": 0.0,
+          "entertainment": 0.0,
+          "food": 0.0,
+          "travel": 1.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "How do I reset my password on this account?",
+      "truth": "question",
+      "ours": {
+        "type": "choice",
+        "choice": "question",
+        "probabilities": {
+          "question": 0.5385,
+          "request": 0.0442,
+          "complaint": 0.0992,
+          "praise": 0.0714,
+          "purchase": 0.1656,
+          "greeting": 0.0811
+        },
+        "confidence": 0.5385,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "question",
+        "confidence": 0.89,
+        "probabilities": {
+          "question": 0.91,
+          "request": 0.09,
+          "complaint": 0.0,
+          "praise": 0.0,
+          "purchase": 0.0,
+          "greeting": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "Please send me the invoice for last month",
+      "truth": "request",
+      "ours": {
+        "type": "choice",
+        "choice": "request",
+        "probabilities": {
+          "question": 0.0443,
+          "request": 0.5733,
+          "complaint": 0.114,
+          "praise": 0.0555,
+          "purchase": 0.1837,
+          "greeting": 0.0292
+        },
+        "confidence": 0.5733,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "request",
+        "confidence": 1.0,
+        "probabilities": {
+          "question": 0.0,
+          "request": 1.0,
+          "complaint": 0.0,
+          "praise": 0.0,
+          "purchase": 0.0,
+          "greeting": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "This is the third time the delivery is late, I am very unhappy",
+      "truth": "complaint",
+      "ours": {
+        "type": "choice",
+        "choice": "complaint",
+        "probabilities": {
+          "question": 0.0606,
+          "request": 0.0295,
+          "complaint": 0.7474,
+          "praise": 0.0861,
+          "purchase": 0.0266,
+          "greeting": 0.0499
+        },
+        "confidence": 0.7474,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "complaint",
+        "confidence": 1.0,
+        "probabilities": {
+          "question": 0.0,
+          "request": 0.0,
+          "complaint": 1.0,
+          "praise": 0.0,
+          "purchase": 0.0,
+          "greeting": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "Thank you so much, your team did an excellent job",
+      "truth": "praise",
+      "ours": {
+        "type": "choice",
+        "choice": "praise",
+        "probabilities": {
+          "question": 0.0059,
+          "request": 0.0114,
+          "complaint": 0.0035,
+          "praise": 0.9626,
+          "purchase": 0.0055,
+          "greeting": 0.0111
+        },
+        "confidence": 0.9626,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "praise",
+        "confidence": 1.0,
+        "probabilities": {
+          "question": 0.0,
+          "request": 0.0,
+          "complaint": 0.0,
+          "praise": 1.0,
+          "purchase": 0.0,
+          "greeting": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "I would like to buy two tickets, how much is the total?",
+      "truth": "purchase",
+      "ours": {
+        "type": "choice",
+        "choice": "purchase",
+        "probabilities": {
+          "question": 0.0149,
+          "request": 0.0142,
+          "complaint": 0.0095,
+          "praise": 0.0225,
+          "purchase": 0.9126,
+          "greeting": 0.0263
+        },
+        "confidence": 0.9126,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "purchase",
+        "confidence": 0.76,
+        "probabilities": {
+          "question": 0.19,
+          "request": 0.01,
+          "complaint": 0.0,
+          "praise": 0.0,
+          "purchase": 0.8,
+          "greeting": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "Hello everyone, hope you are all doing well",
+      "truth": "greeting",
+      "ours": {
+        "type": "choice",
+        "choice": "greeting",
+        "probabilities": {
+          "question": 0.0075,
+          "request": 0.0104,
+          "complaint": 0.0054,
+          "praise": 0.0091,
+          "purchase": 0.0037,
+          "greeting": 0.9639
+        },
+        "confidence": 0.9639,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "greeting",
+        "confidence": 1.0,
+        "probabilities": {
+          "question": 0.0,
+          "request": 0.0,
+          "complaint": 0.0,
+          "praise": 0.0,
+          "purchase": 0.0,
+          "greeting": 1.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "What time does the workshop start tomorrow?",
+      "truth": "question",
+      "ours": {
+        "type": "choice",
+        "choice": "question",
+        "probabilities": {
+          "question": 0.6887,
+          "request": 0.0705,
+          "complaint": 0.0449,
+          "praise": 0.0817,
+          "purchase": 0.0663,
+          "greeting": 0.0478
+        },
+        "confidence": 0.6887,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "question",
+        "confidence": 1.0,
+        "probabilities": {
+          "question": 1.0,
+          "request": 0.0,
+          "complaint": 0.0,
+          "praise": 0.0,
+          "purchase": 0.0,
+          "greeting": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "Could you please update the document and share it with me?",
+      "truth": "request",
+      "ours": {
+        "type": "choice",
+        "choice": "request",
+        "probabilities": {
+          "question": 0.0287,
+          "request": 0.917,
+          "complaint": 0.01,
+          "praise": 0.0141,
+          "purchase": 0.0205,
+          "greeting": 0.0096
+        },
+        "confidence": 0.917,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "request",
+        "confidence": 1.0,
+        "probabilities": {
+          "question": 0.0,
+          "request": 1.0,
+          "complaint": 0.0,
+          "praise": 0.0,
+          "purchase": 0.0,
+          "greeting": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "Nobody responded to my ticket and the problem is still not resolved",
+      "truth": "complaint",
+      "ours": {
+        "type": "choice",
+        "choice": "complaint",
+        "probabilities": {
+          "question": 0.021,
+          "request": 0.0095,
+          "complaint": 0.8806,
+          "praise": 0.0336,
+          "purchase": 0.0304,
+          "greeting": 0.0248
+        },
+        "confidence": 0.8806,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "complaint",
+        "confidence": 1.0,
+        "probabilities": {
+          "question": 0.0,
+          "request": 0.0,
+          "complaint": 1.0,
+          "praise": 0.0,
+          "purchase": 0.0,
+          "greeting": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "Really impressed with the support, well done",
+      "truth": "praise",
+      "ours": {
+        "type": "choice",
+        "choice": "praise",
+        "probabilities": {
+          "question": 0.0015,
+          "request": 0.0035,
+          "complaint": 0.0016,
+          "praise": 0.988,
+          "purchase": 0.0024,
+          "greeting": 0.003
+        },
+        "confidence": 0.988,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "praise",
+        "confidence": 1.0,
+        "probabilities": {
+          "question": 0.0,
+          "request": 0.0,
+          "complaint": 0.0,
+          "praise": 1.0,
+          "purchase": 0.0,
+          "greeting": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "Add this to my cart, I will pay by card",
+      "truth": "purchase",
+      "ours": {
+        "type": "choice",
+        "choice": "purchase",
+        "probabilities": {
+          "question": 0.0162,
+          "request": 0.012,
+          "complaint": 0.0251,
+          "praise": 0.0417,
+          "purchase": 0.889,
+          "greeting": 0.0159
+        },
+        "confidence": 0.889,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "purchase",
+        "confidence": 0.96,
+        "probabilities": {
+          "question": 0.0,
+          "request": 0.03,
+          "complaint": 0.0,
+          "praise": 0.0,
+          "purchase": 0.97,
+          "greeting": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "intent",
+      "state": "Good morning team, nice to see you all",
+      "truth": "greeting",
+      "ours": {
+        "type": "choice",
+        "choice": "greeting",
+        "probabilities": {
+          "question": 0.0121,
+          "request": 0.0064,
+          "complaint": 0.001,
+          "praise": 0.0075,
+          "purchase": 0.0065,
+          "greeting": 0.9664
+        },
+        "confidence": 0.9664,
+        "method": "trained intent head"
+      },
+      "jev": {
+        "type": "choice",
+        "choice": "greeting",
+        "confidence": 1.0,
+        "probabilities": {
+          "question": 0.0,
+          "request": 0.0,
+          "complaint": 0.0,
+          "praise": 0.0,
+          "purchase": 0.0,
+          "greeting": 1.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "spam",
+      "state": "You won a free iPhone, click here to claim your prize now",
+      "truth": 1,
+      "ours": {
+        "type": "noul",
+        "noul": 0.9999,
+        "method": "trained head"
+      },
+      "jev": {
+        "type": "noul",
+        "noul": 0.98
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "spam",
+      "state": "Reminder: team meeting tomorrow at three in the main hall",
+      "truth": 0,
+      "ours": {
+        "type": "noul",
+        "noul": 0.0144,
+        "method": "trained head"
+      },
+      "jev": {
+        "type": "noul",
+        "noul": 0.04
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "spam",
+      "state": "Earn guaranteed cash from home, double your income risk free",
+      "truth": 1,
+      "ours": {
+        "type": "noul",
+        "noul": 0.9997,
+        "method": "trained head"
+      },
+      "jev": {
+        "type": "noul",
+        "noul": 0.96
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "spam",
+      "state": "Please review the attached report before Friday",
+      "truth": 0,
+      "ours": {
+        "type": "noul",
+        "noul": 0.0012,
+        "method": "trained head"
+      },
+      "jev": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "spam",
+      "state": "Congratulations selected winner, claim your bonus before midnight",
+      "truth": 1,
+      "ours": {
+        "type": "noul",
+        "noul": 1.0,
+        "method": "trained head"
+      },
+      "jev": {
+        "type": "noul",
+        "noul": 0.93
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "spam",
+      "state": "Happy birthday, hope you have a wonderful day",
+      "truth": 0,
+      "ours": {
+        "type": "noul",
+        "noul": 0.0702,
+        "method": "trained head"
+      },
+      "jev": {
+        "type": "noul",
+        "noul": 0.06
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "spam",
+      "state": "Cheap pills no prescription, limited offer act now",
+      "truth": 1,
+      "ours": {
+        "type": "noul",
+        "noul": 0.9998,
+        "method": "trained head"
+      },
+      "jev": {
+        "type": "noul",
+        "noul": 0.96
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "spam",
+      "state": "Your appointment with the dentist is confirmed for Monday",
+      "truth": 0,
+      "ours": {
+        "type": "noul",
+        "noul": 0.0056,
+        "method": "trained head"
+      },
+      "jev": {
+        "type": "noul",
+        "noul": 0.05
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "spam",
+      "state": "Crypto doubling scheme, send one coin get two back guaranteed",
+      "truth": 1,
+      "ours": {
+        "type": "noul",
+        "noul": 0.9887,
+        "method": "trained head"
+      },
+      "jev": {
+        "type": "noul",
+        "noul": 0.95
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "spam",
+      "state": "Lunch tomorrow at the usual place near office?",
+      "truth": 0,
+      "ours": {
+        "type": "noul",
+        "noul": 0.0012,
+        "method": "trained head"
+      },
+      "jev": {
+        "type": "noul",
+        "noul": 0.03
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "urgency",
+      "state": "No rush at all, look at it whenever you get time next month",
+      "truth": 0,
+      "ours": {
+        "type": "score",
+        "score": 0.001,
+        "probabilities": {
+          "0": 0.9996,
+          "1": 0.0001,
+          "2": 0.0001,
+          "3": 0.0002
+        },
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "confidence": 0.9996,
+        "method": "trained urgency head"
+      },
+      "jev": {
+        "type": "score",
+        "score": 0.0,
+        "confidence": 1.0,
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "probabilities": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "urgency",
+      "state": "Please finish this sometime this week, by Friday is fine",
+      "truth": 1,
+      "ours": {
+        "type": "score",
+        "score": 1.008,
+        "probabilities": {
+          "0": 0.0051,
+          "1": 0.9855,
+          "2": 0.0051,
+          "3": 0.0042
+        },
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "confidence": 0.9855,
+        "method": "trained urgency head"
+      },
+      "jev": {
+        "type": "score",
+        "score": 0.97,
+        "confidence": 0.97,
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "probabilities": {
+          "0": 0.03,
+          "1": 0.97,
+          "2": 0.0,
+          "3": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "urgency",
+      "state": "I need the report today before the evening meeting",
+      "truth": 2,
+      "ours": {
+        "type": "score",
+        "score": 1.657,
+        "probabilities": {
+          "0": 0.0359,
+          "1": 0.3236,
+          "2": 0.5884,
+          "3": 0.0521
+        },
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "confidence": 0.5884,
+        "method": "trained urgency head"
+      },
+      "jev": {
+        "type": "score",
+        "score": 2.03,
+        "confidence": 0.97,
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "probabilities": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.97,
+          "3": 0.03
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "urgency",
+      "state": "Emergency, the production server is down right now, fix immediately",
+      "truth": 3,
+      "ours": {
+        "type": "score",
+        "score": 2.861,
+        "probabilities": {
+          "0": 0.0283,
+          "1": 0.0207,
+          "2": 0.0127,
+          "3": 0.9384
+        },
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "confidence": 0.9384,
+        "method": "trained urgency head"
+      },
+      "jev": {
+        "type": "score",
+        "score": 3.0,
+        "confidence": 1.0,
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "probabilities": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 1.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "urgency",
+      "state": "This can wait, low priority, no deadline",
+      "truth": 0,
+      "ours": {
+        "type": "score",
+        "score": 0.0,
+        "probabilities": {
+          "0": 0.9998,
+          "1": 0.0001,
+          "2": 0.0,
+          "3": 0.0
+        },
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "confidence": 0.9998,
+        "method": "trained urgency head"
+      },
+      "jev": {
+        "type": "score",
+        "score": 0.0,
+        "confidence": 1.0,
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "probabilities": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "urgency",
+      "state": "Send the draft in the next few days when ready",
+      "truth": 1,
+      "ours": {
+        "type": "score",
+        "score": 1.037,
+        "probabilities": {
+          "0": 0.0306,
+          "1": 0.9323,
+          "2": 0.0067,
+          "3": 0.0305
+        },
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "confidence": 0.9323,
+        "method": "trained urgency head"
+      },
+      "jev": {
+        "type": "score",
+        "score": 0.87,
+        "confidence": 0.86,
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "probabilities": {
+          "0": 0.14,
+          "1": 0.86,
+          "2": 0.0,
+          "3": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "urgency",
+      "state": "Deadline tonight, must submit today",
+      "truth": 2,
+      "ours": {
+        "type": "score",
+        "score": 1.998,
+        "probabilities": {
+          "0": 0.0008,
+          "1": 0.0004,
+          "2": 0.9982,
+          "3": 0.0006
+        },
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "confidence": 0.9982,
+        "method": "trained urgency head"
+      },
+      "jev": {
+        "type": "score",
+        "score": 2.16,
+        "confidence": 0.84,
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "probabilities": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.84,
+          "3": 0.16
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "urgency",
+      "state": "Critical outage, drop everything, needed in the next hour",
+      "truth": 3,
+      "ours": {
+        "type": "score",
+        "score": 2.998,
+        "probabilities": {
+          "0": 0.0002,
+          "1": 0.0005,
+          "2": 0.0002,
+          "3": 0.999
+        },
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "confidence": 0.999,
+        "method": "trained urgency head"
+      },
+      "jev": {
+        "type": "score",
+        "score": 3.0,
+        "confidence": 1.0,
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "probabilities": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 1.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "urgency",
+      "state": "At your convenience, sometime later is okay",
+      "truth": 0,
+      "ours": {
+        "type": "score",
+        "score": 0.034,
+        "probabilities": {
+          "0": 0.9852,
+          "1": 0.0035,
+          "2": 0.0038,
+          "3": 0.0076
+        },
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "confidence": 0.9852,
+        "method": "trained urgency head"
+      },
+      "jev": {
+        "type": "score",
+        "score": 0.0,
+        "confidence": 1.0,
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "probabilities": {
+          "0": 1.0,
+          "1": 0.0,
+          "2": 0.0,
+          "3": 0.0
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    },
+    {
+      "task": "urgency",
+      "state": "Urgent today, the client call is this evening",
+      "truth": 2,
+      "ours": {
+        "type": "score",
+        "score": 1.967,
+        "probabilities": {
+          "0": 0.0191,
+          "1": 0.0154,
+          "2": 0.9446,
+          "3": 0.0209
+        },
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "confidence": 0.9446,
+        "method": "trained urgency head"
+      },
+      "jev": {
+        "type": "score",
+        "score": 2.05,
+        "confidence": 0.95,
+        "legend": {
+          "0": "can wait",
+          "1": "this week",
+          "2": "today",
+          "3": "right now"
+        },
+        "probabilities": {
+          "0": 0.0,
+          "1": 0.0,
+          "2": 0.95,
+          "3": 0.05
+        }
+      },
+      "ours_correct": 1,
+      "jev_correct": 1
+    }
+  ]
+}
